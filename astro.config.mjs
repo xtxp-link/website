@@ -38,6 +38,7 @@ export default defineConfig({
           label: 'Start here',
           items: [
             { label: 'What is XTXP?', slug: 'overview/what-is-xtxp' },
+            { label: 'Try it', slug: 'try-it' },
             { label: 'Use cases', slug: 'overview/use-cases' },
             { label: 'North star: the read-write web', slug: 'overview/north-star' },
             { label: 'Architecture', slug: 'overview/architecture' },

@@ -1,0 +1,65 @@
+---
+title: Try it
+description: Watch the shared XTXP drawing live, and download the Inkscape alpha for Linux, macOS or Windows.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Everything here edits one SVG drawing, `xtxp-logo`, and sees everyone else's changes as they happen.
+
+<Aside type="caution" title="Early alpha, and shared">
+There is no sign-in or access control yet. Anyone can change the shared drawing, and what you draw there, everyone sees. Don't put anything private in it.
+</Aside>
+
+## Watch in a browser
+
+[**Open the live drawing**](https://xtxp-worker.campey.workers.dev/d/xtxp-logo/). It follows every edit. The browser view is watch-only for now.
+
+## Inkscape: Inkboard XTXP edition
+
+Inkscape 1.4 as a live XTXP client, heir to [Inkboard](/discussion/prior-art/#inkboard-and-pedro). Version `v0.1.0-alpha.1` ([release notes and all files](https://github.com/xtxp-link/xtxp-inkscape/releases/tag/v0.1.0-alpha.1)):
+
+| System | Download |
+| --- | --- |
+| Linux (x86_64, Ubuntu 24.04 or similar) | [`.tar.gz`, 44 MB](https://github.com/xtxp-link/xtxp-inkscape/releases/download/v0.1.0-alpha.1/inkboard-xtxp-v0.1.0-alpha.1-linux-x86_64.tar.gz) |
+| macOS (Apple silicon, needs Homebrew) | [`.tar.gz`, 37 MB](https://github.com/xtxp-link/xtxp-inkscape/releases/download/v0.1.0-alpha.1/inkboard-xtxp-v0.1.0-alpha.1-macos-arm64.tar.gz) |
+| Windows (x86_64) | [`.zip`, 179 MB](https://github.com/xtxp-link/xtxp-inkscape/releases/download/v0.1.0-alpha.1/inkboard-xtxp-v0.1.0-alpha.1-windows-x86_64.zip) |
+
+Once it's running, choose **File > Open XTXP Document…** and accept the default address.
+
+### On a Mac
+
+The download isn't signed yet, so macOS warns that it can't check it for malware. Install the libraries it uses, unpack it, remove the quarantine mark and start it from a terminal, in the folder you downloaded it to:
+
+```sh
+brew install boost bdw-gc double-conversion gsl gtkmm3 gspell harfbuzz lcms2 \
+  libxslt libxml2 potrace readline adwaita-icon-theme cairomm@1.14 pangomm@2.46 \
+  libsigc++@2 glibmm@2.66 atkmm@2.28 libepoxy
+tar xzf inkboard-xtxp-v0.1.0-alpha.1-macos-arm64.tar.gz
+xattr -dr com.apple.quarantine inkboard-xtxp-macos-arm64
+./inkboard-xtxp-macos-arm64/inkboard
+```
+
+PDF import is off in the Mac build.
+
+### On Linux
+
+It uses the system's GTK libraries. Unpack it, then run `./inkboard` from the folder.
+
+```sh
+sudo apt install libgtkmm-3.0-1t64 libgc1 libgsl27 libdouble-conversion3 \
+  libpotrace0 libpoppler-glib8t64 libboost-filesystem1.83.0 libxslt1.1 libepoxy0 \
+  liblcms2-2 libreadline8t64 libgomp1
+```
+
+### On Windows
+
+Unzip it and run `bin\inkscape.exe`. The download isn't signed, so SmartScreen may warn the first time. PDF import is off in this build.
+
+## Android
+
+[`xtxp-android`](https://github.com/xtxp-link/xtxp-android) has no release yet. CI attaches a debug APK, `xtxp-debug-apk`, to its [runs](https://github.com/xtxp-link/xtxp-android/actions) on `main` (you need to be signed in to GitHub to download it).
+
+## Terminal
+
+[`xtxp-rs`](https://github.com/xtxp-link/xtxp-rs#try-it) has a terminal editor and one-shot commands. It runs from source, with Rust installed.
