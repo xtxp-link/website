@@ -13,6 +13,8 @@ import Diagram from '../../../components/Diagram.astro';
 
 <span class="status status--draft">draft</span>
 
+**Where it stands:** M1-y-sweet is built. Of M2-y-sweet, [Inkboard XTXP edition](/build/inkscape-fork/) is in alpha and the browser view is live but watch-only; editing from a browser with no JavaScript is still to come. An Android app has been built too, ahead of the milestone plan. [Try them](/try-it/).
+
 Before XTXP's own host is built, M1 and M2 run on a stock, unmodified [y-sweet](/discussion/prior-art/#y-sweet) (v0.9.1), used its own way ([decision 25](/discussion/decisions/#25-run-m1-and-m2-on-a-stock-y-sweet-first)). The review of y-sweet recommends borrowing from it rather than extending it, and a self-hosted binary rather than Durable Objects; this spike tests how far it goes as it is.
 
 - **M1-y-sweet** is CLI only. Xmesh peers on Yrs 0.28 sync through y-sweet over WebSocket, through the chaos proxy, and a person can watch and edit a drawing from two terminals. It is built, and the [report](/build/m1-y-sweet-report/) covers what it does and what testing it against y-sweet found.

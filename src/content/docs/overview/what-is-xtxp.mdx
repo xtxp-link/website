@@ -30,4 +30,6 @@ Collaborative design tools today mostly share three traits:
 
 The design is still in progress. The [decision log](/discussion/decisions/) records what has been settled, and the [open questions](/discussion/open-questions/) list what hasn't. Behaviour is defined first, as [test vectors](/build/verification/), and code follows.
 
-**The first working code exists.** In [M1-y-sweet](/build/m1-y-sweet-report/), two people in two terminals edit the same SVG drawing live through a stock y-sweet, on Xmesh, XTXP's CRDT engine. It is a spike to learn from, not XTXP's own host. The [report](/build/m1-y-sweet-report/) covers what it does and what testing it found.
+**There is working code you can [try](/try-it/).** Inkscape, an Android app and terminal tools edit one SVG drawing live, and a browser follows it, through a host on a Cloudflare Worker that speaks y-sweet's protocol. The browser view is watch-only so far. These are early builds to learn from, not XTXP's own host: there is no sign-in or access control yet, and only `@main` exists.
+
+It began with [M1-y-sweet](/build/m1-y-sweet-report/), two terminals editing through a stock y-sweet. The report covers what testing it found.
