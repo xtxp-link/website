@@ -69,3 +69,7 @@ npm run deploy
 `wrangler.jsonc` attaches the `xtxp.link` custom domain, which needs the zone on the same Cloudflare account. Remove the `routes` block to deploy to a `*.workers.dev` URL first.
 
 **Option B, Git integration:** connect the repository in the Cloudflare dashboard (Workers & Pages → Create → import a repository). Build command `npm run build`, output directory `dist`.
+
+## Licence
+
+Copyright 2026 David Campey. The specification and its content (the pages, diagrams, videos and plans) are under [CC BY 4.0](LICENSE-CC-BY-4.0). The code that builds the site is under the [MIT License](LICENSE-MIT). [LICENSE](LICENSE) says which directories are which, and the site's [Licences](https://xtxp.link/contribute/licences/) page explains the choices for every XTXP repository.

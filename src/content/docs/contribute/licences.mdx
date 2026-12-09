@@ -1,0 +1,39 @@
+---
+title: Licences
+description: Which licence each XTXP repository uses, and why permissive licences suit a protocol that many people should implement.
+---
+
+XTXP only works if lots of people implement it: in editors, in browsers, on phones and on hosts that nobody here will ever write. So the licences are chosen to make that as easy as possible, for companies as much as for individuals.
+
+| Repository | Licence | Why |
+| --- | --- | --- |
+| [`xtxp-rs`](https://github.com/xtxp-link/xtxp-rs) | MIT or Apache-2.0, at your option | The Rust convention, and Apache-2.0 adds a patent grant |
+| [`xtxp-android`](https://github.com/xtxp-link/xtxp-android) | Apache-2.0 | The norm for Android code, with the same patent grant |
+| [`website`](https://github.com/xtxp-link/website) | CC BY 4.0 for the spec and its content, MIT for the site's code | Anyone can quote, translate or rework the spec, with credit |
+| [`xtxp-inkscape`](https://github.com/xtxp-link/xtxp-inkscape) | GPL-2.0 | It's a fork of Inkscape, which is GPL |
+
+Copyright is held by David Campey. Unless you say otherwise, a contribution you send is licensed under the same terms as the repository it goes into, which is the usual inbound-equals-outbound rule (Apache-2.0 writes it down in section 5).
+
+## Permissive, not copyleft
+
+A copyleft licence, such as the GPL or AGPL, requires anyone who ships a changed version to publish their changes under the same licence. That protects the code, but many companies won't touch copyleft code at all, and a protocol is only as useful as the number of programs that speak it. Permissive licences let anyone build XTXP into anything, open or closed, as long as they keep the copyright notice.
+
+The aim is the widest possible adoption of the protocol, not control over any one implementation of it.
+
+## Why Apache-2.0 is in the mix
+
+MIT is short and widely understood, but it says nothing about patents. Apache-2.0 grants a licence to any patents a contributor holds on their contribution, and it ends that licence for anyone who sues claiming the work infringes a patent. For a protocol, where the idea is the valuable part, that grant is worth having.
+
+`xtxp-rs` offers both, "MIT OR Apache-2.0", because that is what most Rust crates do, as does Rust itself. A crate under the same pair fits into any Rust project without a second thought, and the user picks whichever suits them. `xtxp-android` uses Apache-2.0 alone, because that is what Android and most of its libraries use.
+
+## The spec: CC BY 4.0
+
+Software licences fit code poorly and prose badly. The spec's text, diagrams, videos and plans are under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/), which lets anyone copy, translate, quote or rework them, commercially too, as long as they credit the source. The code that builds this site is ordinary software, so it's under MIT. The [`LICENSE`](https://github.com/xtxp-link/website/blob/main/LICENSE) file says which directories are which.
+
+## The Inkscape fork: GPL-2.0
+
+[Inkboard XTXP edition](/build/inkscape-fork/) is a fork of Inkscape, and Inkscape is licensed under the GPL, so the fork must be too. That's a requirement, not a choice. It doesn't limit anyone else: the protocol, the spec and the Rust and Android implementations stay permissive, and the fork talks to them over the wire like any other client.
+
+## The name and logo
+
+None of these licences cover the XTXP name or logo as a trademark. Saying that your software implements or is compatible with XTXP is fine. Naming your own product XTXP, or suggesting the project endorses it, isn't. [Names and marks](/brand/names/) has more on the words the project uses.

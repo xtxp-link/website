@@ -1,0 +1,27 @@
+Copyright 2026 David Campey.
+
+This repository holds two kinds of work, under two licences.
+
+The specification and its content: Creative Commons Attribution 4.0
+International (CC BY 4.0). See LICENSE-CC-BY-4.0, or
+https://creativecommons.org/licenses/by/4.0/. This covers:
+
+  - src/content/        the pages of the site (Markdown and MDX)
+  - diagrams/           the PlantUML diagram sources
+  - public/diagrams/    the rendered diagrams
+  - public/video/       the demo videos and their posters
+  - docs/               plans, designs and handovers
+
+The code that builds and runs the site: the MIT License. See LICENSE-MIT.
+This covers everything else, including src/components/, src/brand/,
+src/styles/, scripts/, public/scripts/ and the build configuration.
+
+Neither licence grants rights to use the XTXP name or logo as a trademark,
+for example to name another product or to suggest endorsement. Saying that
+something implements or is compatible with XTXP is fine.
+
+Unless you explicitly state otherwise, a contribution you intentionally submit
+for inclusion here is licensed under the same terms as the part of the
+repository it changes.
+
+Why these licences: https://xtxp.link/contribute/licences/
