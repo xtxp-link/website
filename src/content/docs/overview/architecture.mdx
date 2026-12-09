@@ -5,6 +5,18 @@ description: The named parts of XTXP, how they relate, and where each one runs.
 
 import Diagram from '../../../components/Diagram.astro';
 
+## What runs today
+
+| Piece | What it is |
+| --- | --- |
+| Host | [`xtxp-worker`](https://github.com/xtxp-link/xtxp-rs), a Cloudflare Worker that speaks y-sweet's protocol, one Durable Object per document |
+| Inkscape | [Inkboard XTXP edition](/build/inkscape-fork/), with a muppet linked through a C interface |
+| Android | [`xtxp-android`](https://github.com/xtxp-link/xtxp-android), a local-first app with its own muppet |
+| Terminal | `xtxp-muppet`, `xtxp-tui` and `xtxp-orbit` |
+| Browser | A page served by the host that follows the drawing; watch-only |
+
+All of them edit one `@main` document on Xmesh. There is no sign-in or access control yet. The rest of this page is the design, which goes further than this.
+
 ## The parts
 
 | Part | Role | Status |

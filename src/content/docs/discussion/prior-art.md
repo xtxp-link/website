@@ -36,7 +36,7 @@ A 2004 project to turn Inkscape into a shared whiteboard. It sent changes to Ink
 
 Bob Jamison, who wrote Pedro (the XMPP library Inkboard used), later said he had misconceptions about XMPP as an XML transport. He had ideas for carrying an XML fragment without damaging it in transit, and favoured decoupling the XMPP agent from Inkscape.
 
-**Its code is a starting point** for the Inkscape adapter: see [Start from Inkboard's code](/build/inkscape-fork/#start-from-inkboards-code).
+**Its code is a starting point** for the Inkscape adapter: see [what came from Inkboard](/build/inkscape-fork/#what-came-from-inkboard).
 
 **Lessons, and where they show up:** keep the transport outside Inkscape's internals ([The Inkscape fork](/build/inkscape-fork/)); don't let XML payloads depend on XMPP framing ([The Wire](/spec/wire/#the-xmpp-bridge)); don't let a fork rot.
 
@@ -160,7 +160,7 @@ Yjs and Yrs have an undo manager that can be scoped to the local user's own chan
 
 ### tldraw and Miro
 
-Modern shared whiteboards: tldraw, an open-source canvas with multiplayer sync, and Miro. How they handle undo with several people editing, selection, and seeing each other's work are the questions to check against before settling XTXP's whiteboard behaviour in Inkscape ([the adapter contract](/build/inkscape-fork/#the-adapter-contract)).
+Modern shared whiteboards: tldraw, an open-source canvas with multiplayer sync, and Miro. How they handle undo with several people editing, selection, and seeing each other's work are the questions to check against before settling XTXP's whiteboard behaviour in Inkscape ([the adapter contract](/discussion/decisions/#23-the-m2-contracts-inkscape-no-js-editing-rendering-safety)).
 
 ## Addressing and branching
 

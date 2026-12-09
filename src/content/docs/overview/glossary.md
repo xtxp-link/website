@@ -7,7 +7,7 @@ description: Terms used across the XTXP specification.
 : A host's decision, in its own arrival order, to merge a whole session into one of its own, because its client IDs are bound to keys that hold write access. Hosts never admit part of a session.
 
 **Application**
-: A process that drives a muppet and owns views. Examples: a terminal editor, a browser renderer, a game. Applications send commands (edits) to a muppet and receive screens (document state) from it. See [decision 27](#27-a-muppet-executes-applications-drive-it).
+: A process that drives a muppet and owns views. Examples: a terminal editor, a browser renderer, a game. Applications send commands (edits) to a muppet and receive screens (document state) from it. See [decision 27](/discussion/decisions/#27-a-muppet-executes-applications-drive-it).
 
 **Binding** (identity)
 : A signed statement that a public key owns a client ID on one session. It is how operations get their author without being signed one by one.
@@ -34,7 +34,7 @@ description: Terms used across the XTXP specification.
 : A browser feature: processing-instruction markers name places in a page, and a later `<template for>` replaces what's there, applied by the browser's own parser. How a muppet changes a page in the browser. See [The browser as client](/spec/browser/).
 
 **Engine**
-: An application that owns a space (a document's geometry, physics, or other properties) and drives a muppet to express it. Examples: a vector canvas, a 3D physics engine. See [decision 27](#27-a-muppet-executes-applications-drive-it).
+: An application that owns a space (a document's geometry, physics, or other properties) and drives a muppet to express it. Examples: a vector canvas, a 3D physics engine. See [decision 27](/discussion/decisions/#27-a-muppet-executes-applications-drive-it).
 
 **Genesis (vector 0)**
 : The first state of a document: one fixed update that creates the root, identical everywhere. For live web branching, it is the fetched origin page.
