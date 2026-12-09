@@ -74,7 +74,10 @@ export default defineConfig({
         },
         {
           label: 'Contribute',
-          items: [{ label: 'Repositories', slug: 'contribute/repositories' }],
+          items: [
+            { label: 'Repositories', slug: 'contribute/repositories' },
+            { label: 'Licences', slug: 'contribute/licences' },
+          ],
         },
         {
           label: 'Brand',

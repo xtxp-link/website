@@ -17,6 +17,7 @@
     "starlight-theme-galaxy": "^1.0.0"
   },
   "private": true,
+  "license": "MIT AND CC-BY-4.0",
   "type": "module",
   "devDependencies": {
     "wrangler": "^4.151.1"
