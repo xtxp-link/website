@@ -5,13 +5,23 @@ description: What XML to XML Protocol is, and the problem it solves.
 
 import XtxpHeroAnimation from '../../../components/XtxpHeroAnimation.astro';
 
-XTXP lets many people edit the same XML document at the same time, on different software, over unreliable networks. Anyone can fork the document's history into a session, preview it over the original, and merge it back.
+XTXP lets many people edit the same XML document at the same time, on different software, over unreliable networks.
 
 <XtxpHeroAnimation />
 
+## What works today
+
+**There is working code you can [try](/try-it/).** Inkscape, an Android app and terminal tools edit one SVG drawing live, and a browser follows it, through a host on a Cloudflare Worker that speaks y-sweet's protocol. The browser view is watch-only so far. These are early builds to learn from, not XTXP's own host: there is no sign-in or access control yet, and only `@main` exists.
+
+It began with [M1-y-sweet](/build/m1-y-sweet-report/), two terminals editing through a stock y-sweet. The report covers what testing it found.
+
+## The design
+
+Everything from here on is what XTXP is aiming for. The [decision log](/discussion/decisions/) records what has been settled, and the [open questions](/discussion/open-questions/) list what hasn't. Anyone is meant to be able to fork a document's history into a session, preview it over the original, and merge it back.
+
 The first document type is **SVG**, so the first application is a shared vector canvas with spatial chat and comments. It isn't a separate layer: the canvas, chat and comments are views that [muppet](/overview/architecture/) provides wherever it runs. The engine is not SVG-specific, though. Any XML tree works, and an HTML page parsed into a tree is close enough, which is what makes [live web branching](/spec/web-overlay/) possible.
 
-## The problem
+### The problem
 
 Collaborative design tools today mostly share three traits:
 
@@ -19,17 +29,10 @@ Collaborative design tools today mostly share three traits:
 2. **Collaboration needs their client.** Usually that means a heavy JavaScript app, or a desktop app that only talks to its own servers.
 3. **History is linear.** You can undo, but you can't fork the history, preview the fork over the current state, and merge it back.
 
-## The XTXP answer
+### The XTXP answer
 
 - **Identity as a public key**, fetched to a device through a sign-in people already have, so no central account owns anyone.
 - **A CRDT engine (Xmesh)** that merges concurrent edits without a central authority. Every client runs it, so desktop clients keep working offline.
 - **Sessions as history.** Going back to an earlier version, proposing an edit and previewing it are all the same thing: a session forked from a point in history. Ctrl+Z still undoes just your own recent actions.
 - **Plain HTML as a first-class client.** A server-side muppet does the CRDT work for a browser that only submits forms and follows links.
 
-## Status
-
-The design is still in progress. The [decision log](/discussion/decisions/) records what has been settled, and the [open questions](/discussion/open-questions/) list what hasn't. Behaviour is defined first, as [test vectors](/build/verification/), and code follows.
-
-**There is working code you can [try](/try-it/).** Inkscape, an Android app and terminal tools edit one SVG drawing live, and a browser follows it, through a host on a Cloudflare Worker that speaks y-sweet's protocol. The browser view is watch-only so far. These are early builds to learn from, not XTXP's own host: there is no sign-in or access control yet, and only `@main` exists.
-
-It began with [M1-y-sweet](/build/m1-y-sweet-report/), two terminals editing through a stock y-sweet. The report covers what testing it found.
