@@ -1,0 +1,36 @@
+---
+title: "Report: Inkscape to browser"
+description: Drawing in Inkscape and watching it arrive in a browser, what it took, and what the first runs found.
+---
+
+*Written 9 December 2026, from a recording made on 8 December.*
+
+Inkscape and a browser are on the same drawing. What is moved, turned or drawn in Inkscape shows up in the browser.
+
+<video controls muted playsinline preload="metadata" poster="/video/inkscape-to-browser.jpg" width="1280" height="738" style={{ width: '100%', height: 'auto' }} aria-label="Screen recording: shapes in the XTXP logo are rotated and moved in Inkscape and a green stroke is drawn; a browser window showing the same document follows each change.">
+  <source src="/video/inkscape-to-browser.mp4" type="video/mp4" />
+</video>
+
+*59 seconds, no sound. The first 20 seconds are in Inkscape alone, then the browser sits behind it, on the stream view (`?live=stream`). Window previews at the edge of the screen are blurred.*
+
+## What was built
+
+| Piece | What it does |
+| --- | --- |
+| [Inkboard XTXP edition](/build/inkscape-fork/) | An overlay on Inkscape 1.4: watches the XML tree, sends each change, streams drags, and applies other people's edits outside your undo history. |
+| `xtxp-worker` | Hosts the document on a Cloudflare Worker and serves the browser page. |
+| The browser page | Follows the document. It is watch-only. |
+
+There are [downloads](/try-it/#inkscape-inkboard-xtxp-edition) of the first alpha, `v0.1.0-alpha.1`.
+
+## What the first runs found
+
+- **CSS variables don't work in Inkscape 1.4.** The logo coloured its strokes with `var()`, so Inkscape showed a plain blue square. The logo now uses plain colours.
+- **Inkscape rewrites what you edit.** It adds `id`s and its own attributes, and can fold a move or rotation into a path's coordinates. All of that is shared, and demo scripts that expected the original structure no longer fitted.
+- **The macOS download isn't signed**, so macOS blocks it until the quarantine mark is [removed](/try-it/#on-a-mac).
+
+## Not yet
+
+- Editing from the browser.
+- Sign-in or access control: anyone with the address can edit.
+- Sessions other than `@main` on the host.

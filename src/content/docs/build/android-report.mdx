@@ -1,0 +1,38 @@
+---
+title: "Report: Android"
+description: A local-first Android app editing a shared drawing, followed live by a browser with JavaScript switched off.
+---
+
+*Written 9 December 2026, from a recording made on 6 December.*
+
+The Android app edits the shared drawing, and the phone's browser, beside it in split screen, follows. **JavaScript is switched off in that browser** at the start of the recording.
+
+<video controls muted playsinline preload="metadata" poster="/video/android-and-browser.jpg" width="848" height="392" style={{ width: '100%', height: 'auto' }} aria-label="Phone recording in split screen: JavaScript is turned off in the browser, then parts of the XTXP logo are moved, scaled and rotated in the app and the browser page follows; the app then goes offline and a change waits.">
+  <source src="/video/android-and-browser.mp4" type="video/mp4" />
+</video>
+
+*52 seconds, no sound.*
+
+## What the recording shows
+
+1. JavaScript is turned off in Chrome's site settings, and the document page is opened.
+2. Parts of the logo are moved, scaled and rotated in the app, and the page follows.
+3. The app goes offline with `‹`. A further change is listed as waiting, and the page stays as it was.
+
+At its plain address, with JavaScript off, the page reloads itself once a second. The [stream view](/spec/browser/) instead pushes changes into the open page, also without JavaScript, in browsers that support it.
+
+## What was built
+
+[`xtxp-android`](https://github.com/xtxp-link/xtxp-android) is a native app with its own muppet, in Rust.
+
+- It keeps its own copy of the document on the phone, so it works with no network and merges later.
+- While on screen it streams edits both ways over a WebSocket, including during a drag.
+- The `< + >` bar goes offline, merges now, and lists remotes.
+- Selected elements get handles to scale and rotate. Other views show the source and the list of elements.
+
+## Not yet
+
+- Adding, deleting or reordering elements.
+- Streaming in the background, or from more than the first remote.
+- More than one document, or sessions other than `@main`.
+- A release: CI attaches a [debug build](/try-it/#android) to each run.
