@@ -66,6 +66,8 @@ export default defineConfig({
             { label: 'Verification', slug: 'build/verification' },
             { label: 'Milestones', slug: 'build/milestones' },
             { label: 'Report: M1-y-sweet', slug: 'build/m1-y-sweet-report' },
+            { label: 'Report: Android', slug: 'build/android-report' },
+            { label: 'Report: Inkscape to browser', slug: 'build/inkscape-browser-report' },
             { label: 'Team model', slug: 'build/team' },
             { label: 'Inkscape: Inkboard XTXP', slug: 'build/inkscape-fork' },
           ],

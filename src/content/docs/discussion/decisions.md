@@ -96,7 +96,7 @@ Xmesh v1 builds on Yrs's XML fragment, element and text types: a stable, open im
 
 ## 23. The M2 contracts: Inkscape, no-JS editing, rendering safety
 
-- **The Inkscape adapter** maps node IDs in a side table, suppresses echoes while applying remote edits, and maps every kind of XML node Inkscape writes. It never rewrites `id`s: the document is exactly the user's version. Undo and other whiteboard behaviour start from Inkboard's semantics, then get deliberated against tldraw and Miro. See [The Inkscape fork](/build/inkscape-fork/#the-adapter-contract).
+- **The Inkscape adapter** maps node IDs in a side table, suppresses echoes while applying remote edits, and maps every kind of XML node Inkscape writes. It never rewrites `id`s: the document is exactly the user's version. Undo and other whiteboard behaviour start from Inkboard's semantics, then get deliberated against tldraw and Miro. See [The Inkscape fork](/build/inkscape-fork/#how-its-built).
 - **Duplicate `id`s after a merge are a conflict above the CRDT**, flagged for resolution, possibly by a person. Partitioned ids are a future experiment. See [Sessions and history](/spec/sessions/#conflicts-above-the-crdt).
 - **No-JS editing is form posts.** The forms can be rich HTML and CSS; each POST names its node and the snapshot it was rendered from, and carries a CSRF token. See [Addressing](/spec/addressing/#forms).
 - **Scripts in documents aren't the protocol's business.** Rendering safety is a note to revisit, not a rule.

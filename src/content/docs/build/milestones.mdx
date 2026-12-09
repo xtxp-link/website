@@ -7,7 +7,19 @@ import Diagram from '../../../components/Diagram.astro';
 
 ## Where it stands
 
-M1-y-sweet is built. Of M2-y-sweet, [Inkboard XTXP edition](/build/inkscape-fork/) is in alpha and the browser view is live but watch-only; editing from a browser with no JavaScript is still to come. An Android app has been built too, ahead of the milestone plan. [Try them](/try-it/).
+| Progress | State | Date | More |
+| --- | --- | --- | --- |
+| Two terminals edit one drawing (M1-y-sweet) | ✅ Done | 19 Oct | [Report](/build/m1-y-sweet-report/) |
+| A browser follows the drawing live | ✅ Done, watch-only | 20 Oct | [Try it](/try-it/#watch-in-a-browser) |
+| Documents hosted on a Cloudflare Worker | ✅ Done | 21 Oct | [`xtxp-rs`](https://github.com/xtxp-link/xtxp-rs) |
+| Android app, followed by a browser with JavaScript off | ✅ Working | 6 Dec | [Report and video](/build/android-report/) |
+| Inkscape to browser | ✅ Working, in alpha | 8 Dec | [Report and video](/build/inkscape-browser-report/) |
+| Editing from a browser with no JavaScript | Not yet | | [The browser as client](/spec/browser/) |
+| XTXP's own host, keys and access control (M1) | Not yet | | [M1](#m1--headless-convergence) |
+| A Wasm muppet in the browser (M3) | Not yet | | [M3](#m3--inkscape-plus-wasm) |
+| Chat users through an XMPP bridge (M4) | Not yet | | [M4](#m4--inkscape-plus-conversations) |
+
+Dates are in 2026. The Android app wasn't in the milestone plan.
 
 ## The plan
 
@@ -22,7 +34,7 @@ M1-y-sweet is built. Of M2-y-sweet, [Inkboard XTXP edition](/build/inkscape-fork
 Before XTXP's own host is built, M1 and M2 run on a stock, unmodified [y-sweet](/discussion/prior-art/#y-sweet) (v0.9.1), used its own way ([decision 25](/discussion/decisions/#25-run-m1-and-m2-on-a-stock-y-sweet-first)). The review of y-sweet recommends borrowing from it rather than extending it, and a self-hosted binary rather than Durable Objects; this spike tests how far it goes as it is.
 
 - **M1-y-sweet** is CLI only. Xmesh peers on Yrs 0.28 sync through y-sweet over WebSocket, through the chaos proxy, and a person can watch and edit a drawing from two terminals. It is built, and the [report](/build/m1-y-sweet-report/) covers what it does and what testing it against y-sweet found.
-- **M2-y-sweet** adds the Inkscape fork and a browser with no JavaScript, served by a server-side muppet that is one more peer of the y-sweet document.
+- **M2-y-sweet** adds Inkscape and a browser with no JavaScript, served by a server-side muppet that is one more peer of the document. Inkscape editing and the browser view [work](/build/inkscape-browser-report/); editing from the browser doesn't yet.
 
 What y-sweet can't express (key grants, refusing a session, the signed handshake) is recorded as a gap, not built. The spike answers whether y-sweet can hold "every connection edits in its own session" and how it behaves on a patchy network, and puts something in real people's hands. Then the full M1 and M2 are decided on what was learnt.
 
@@ -40,6 +52,8 @@ Deliberately small ([decision 22](/discussion/decisions/#22-handshake-signatures
 - It follows [M1-y-sweet and M2-y-sweet](#m1-y-sweet-and-m2-y-sweet), if they show XTXP's own host is needed.
 
 ## M2 — Inkscape plus no-JS
+
+**So far:** shown on a Worker that speaks y-sweet's protocol, with Inkscape editing and the browser watching ([report](/build/inkscape-browser-report/)).
 
 The Inkscape fork, linking Xmesh through its C interface, and a plain HTML browser served by a server-side muppet edit the same drawing. This is the first demo a person can see, and it tests the north star directly. Where the browser supports declarative partial updates, the no-JS page is live: edits from Inkscape stream in as HTML patches and animate with view transitions, and each element's forms open as handles on it ([The browser as client](/spec/browser/)).
 
